@@ -728,4 +728,19 @@ svg.querySelectorAll('.pref-tile[data-pref="北海道"]').forEach(el=>el.remove(
 .board .mapframe .island-top-label,.board .mapframe .island-label,.board .mapframe .island-fixed-label{display:none!important}
 .board > .mapframe > .hokkaido-inset,.board > .mapframe > .okinawa-inset{overflow:hidden!important}
 .board .mapframe .hokkaido-inset svg .pref-tile text,.board .mapframe .okinawa-inset svg .pref-tile text{visibility:visible!important;opacity:1!important;display:block!important}
-</style></body></html>
+</style><style id="representative-name-alignment-fix">
+.board .region .entry button {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  box-sizing: border-box !important;
+  padding: 0 .12cqw !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  line-height: 1 !important;
+  font-size: .72cqw !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  display: block !important;
+}
+</style>
+</body></html>
