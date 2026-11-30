@@ -517,7 +517,7 @@ const $=id=>document.getElementById(id),status=s=>$('status').textContent=s;
 const cfg={url:safeStore.getItem('usa_url')||'https://hmliwejcniwolfwimwxk.supabase.co',key:safeStore.getItem('usa_key')||'sb_publishable_-N4C3qpatI4dioiT0PteTg_677qsfXb'};
 function panel(r){const s=document.createElement('section');s.className='region';s.dataset.region=r;s.style.setProperty('--tint',COLORS[r]);let h=document.createElement('h2');let title=document.createElement('span');title.textContent='♛ '+r;let counter=document.createElement('b');counter.id='r-'+r;h.append(title,counter);s.append(h);let rows=document.createElement('div');rows.className='entries';for(let p of REGIONS[r]){let row=document.createElement('div');row.className='entry';let a=document.createElement('span');a.className='pref';a.textContent=p;let b=document.createElement('button');b.dataset.pref=p;b.onclick=()=>edit(p);row.append(a,b);rows.append(row)}s.append(rows);return s}
 document.querySelectorAll('.entry button').forEach(b=>b.addEventListener('click',()=>edit(b.dataset.pref)));
-function render(){let total=0;for(let r of Object.keys(REGIONS)){let n=REGIONS[r].filter(p=>!!state.names[p]).length;total+=n;$('r-'+r).textContent=Math.round(n/REGIONS[r].length*100)+'% ('+n+'/'+REGIONS[r].length+')'}$('pct').textContent=(total/47*100).toFixed(1)+'%';$('count').textContent=total+' / 47 人';document.querySelector('.nation').style.setProperty('--progress',(total/47*100)+'%');document.querySelectorAll('.entry button').forEach(b=>{let v=state.names[b.dataset.pref]||'';b.textContent=v||'';b.classList.toggle('empty',!v)});document.querySelectorAll('.map path[data-pref]').forEach(el=>el.style.opacity=state.names[el.dataset.pref]?'1':'.85')}
+function render(){let total=0;for(let r of Object.keys(REGIONS)){let n=REGIONS[r].filter(p=>!!state.names[p]).length;total+=n;$('r-'+r).textContent=Math.round(n/REGIONS[r].length*100)+'% ('+n+'/'+REGIONS[r].length+')'}$('pct').textContent=(total/47*100).toFixed(1)+'%';$('count').textContent=total+' / 47 人';document.querySelector('.nation').style.setProperty('--progress',(total/47*100)+'%');document.querySelectorAll('.entry button').forEach(b=>{let v=state.names[b.dataset.pref]||'';b.textContent=v||'';b.classList.toggle('empty',!v);const heart=b.parentElement.querySelector('.heart');if(heart){heart.textContent=v?'♥':'♡';heart.classList.toggle('registered',!!v)}});document.querySelectorAll('.map path[data-pref]').forEach(el=>el.style.opacity=state.names[el.dataset.pref]?'1':'.85')}
 function edit(p){state.selected=p;$('editTitle').textContent=p+' の代表者';$('nickname').value=state.names[p]||'';$('editor').showModal()}
 $('close').onclick=()=>$('editor').close();$('sync').onclick=()=>{$('url').value=cfg.url;$('key').value=cfg.key;$('settings').showModal()};$('closeSettings').onclick=()=>$('settings').close();$('connect').onclick=()=>{cfg.url=$('url').value.trim().replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');cfg.key=$('key').value.trim();safeStore.setItem('usa_url',cfg.url);safeStore.setItem('usa_key',cfg.key);$('settings').close();load()};
 function headers(){return {'apikey':cfg.key,'Authorization':'Bearer '+cfg.key,'Content-Type':'application/json'}}
@@ -742,5 +742,9 @@ svg.querySelectorAll('.pref-tile[data-pref="北海道"]').forEach(el=>el.remove(
   vertical-align: middle !important;
   display: block !important;
 }
+</style>
+<style id="registration-heart-colors">
+.board .entry .heart{color:#c5c5c5!important}
+.board .entry .heart.registered{color:#ef2388!important}
 </style>
 </body></html>
