@@ -322,7 +322,39 @@ header.head .brand-title-art svg {width:100%!important;height:100%!important;dis
 .region[data-region="北海道"] h2 {white-space:nowrap!important;gap:.15cqw!important;padding:0 .28cqw!important;}
 .region[data-region="北海道"] h2 span {white-space:nowrap!important;flex-shrink:0!important;font-size:1.10cqw!important;line-height:1!important;}
 .region[data-region="北海道"] h2 b {white-space:nowrap!important;flex-shrink:0!important;font-size:.95cqw!important;line-height:1!important;}
-</style></head><body><div class="board"><svg class="extra-cute-art" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+</style>
+<style id="broadcast-readability">
+/* Text-only overrides. Preserve the custom brand logo and all geometry. */
+.board .mapframe .pref-tile text,
+.board .mapframe .pref-tile.representative-registered text,
+.board .mapframe .hokkaido-inset svg .pref-tile text,
+.board .mapframe .okinawa-inset svg .pref-tile text,
+.board .mapframe .hokkaido-inset svg .pref-tile.representative-registered text,
+.board .mapframe .okinawa-inset svg .pref-tile.representative-registered text {
+ font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif!important;
+ font-weight:600!important;stroke:none!important;stroke-width:0!important;filter:none!important;text-shadow:none!important;letter-spacing:.25px!important;
+}
+.board .mapframe .pref-tile:not(.representative-registered) text{fill:#b91668!important}
+.board .mapframe .pref-tile.representative-registered text{fill:#006e69!important}
+.board .region h2,.board .region h2 b,.board .entry .pref,.board .region .entry button,.board .nation .caption,.board .nation strong,.board .nation small,.board #sync,.board #mirrorToggle {
+ font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif!important;font-weight:600!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:.015em!important;
+}
+.board .region h2 b,.board .nation strong{color:#bd1268!important}
+.board .nation .caption,.board .nation small,.board .entry .pref{color:#07544f!important}
+.board .region .entry button{color:#80134e!important}
+.board .top-ribbon-art svg g[font-weight] text:not(:last-child){display:none!important}
+.board .top-ribbon-art svg g[font-weight] text:last-child{fill:#fff!important;stroke:none!important;font-weight:600!important;letter-spacing:2px!important}
+.board .subtitle-art svg g[transform*="scale("] > g[stroke-width="166"],
+.board .subtitle-art svg g[transform*="scale("] > g[stroke-width="56"],
+.board .appeal-art svg g[transform*="scale("] > g[stroke-width="170"]{display:none!important}
+.board .subtitle-art svg g[transform*="scale("] > g[stroke-width="116"],
+.board .appeal-art svg g[transform*="scale("] > g[stroke-width="113"]{stroke-width:32!important}
+.board .subtitle-art svg g[transform*="scale("] > g[stroke-width="19"],
+.board .appeal-art svg g[transform*="scale("] > g[stroke-width="20"]{stroke:none!important}
+.board .subtitle-art svg g[fill="#e42a8e"]{fill:#b91668!important}
+.board .appeal-art svg g[fill="#e92186"]{fill:#b91668!important}
+</style>
+</head><body><div class="board"><svg class="extra-cute-art" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <radialGradient id="x-fur" cx="36%" cy="25%" r="85%"><stop stop-color="#fff"/><stop offset=".65" stop-color="#fff9f8"/><stop offset="1" stop-color="#e2d7eb"/></radialGradient>
 <linearGradient id="x-ear" x2=".3" y2="1"><stop stop-color="#ffdeed"/><stop offset="1" stop-color="#f19cbd"/></linearGradient>
 <radialGradient id="x-petal" cx="50%" cy="95%" r="100%"><stop stop-color="#bd155c"/><stop offset=".35" stop-color="#f4579c"/><stop offset=".78" stop-color="#ffc2dc"/><stop offset="1" stop-color="#fff0f7"/></radialGradient>
