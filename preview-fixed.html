@@ -754,4 +754,13 @@ svg.querySelectorAll('.pref-tile[data-pref="北海道"]').forEach(el=>el.remove(
 <style id="registered-map-label-color">
 .board .mapframe .pref-tile.representative-registered text,.board .mapframe .hokkaido-inset svg .pref-tile.representative-registered text,.board .mapframe .okinawa-inset svg .pref-tile.representative-registered text{fill:#0ABAB5!important;font-weight:900!important;}
 </style>
+<script id="island-screen-font-match">
+(()=>{
+ const main=document.querySelector('#japan .pref-tile text');
+ const labels=document.querySelectorAll('.hokkaido-inset .pref-tile text,.okinawa-inset .pref-tile text');
+ function scale(el){const m=el.getScreenCTM();return m?Math.hypot(m.a,m.b):0;}
+ function match(){if(!main)return;const target=parseFloat(getComputedStyle(main).fontSize)*scale(main);if(!target)return;labels.forEach(el=>{const k=scale(el);if(k){el.style.setProperty('font-size',target/k+'px','important');el.setAttribute('dominant-baseline','central');const g=el.parentElement;const c=g.querySelector('circle');if(c){el.setAttribute('y',c.getAttribute('cy'));}const r=g.querySelector('rect');if(r){const b=el.getBBox();r.setAttribute('x',b.x-3/k);r.setAttribute('y',b.y-2/k);r.setAttribute('width',b.width+6/k);r.setAttribute('height',b.height+4/k);}}});}
+ requestAnimationFrame(match);window.addEventListener('load',match);window.addEventListener('resize',match);if(document.fonts)document.fonts.ready.then(match);if(window.ResizeObserver){const ro=new ResizeObserver(match);ro.observe(document.querySelector('#japan'));}
+})();
+</script>
 </body></html>
